@@ -1,0 +1,100 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  class?: string;
+  eager?: boolean;
+  sizes?: string;
+  clip?: { src: string; poster: string } | undefined;
+}
+
+const {
+  src,
+  alt,
+  class: className = '',
+  eager = false,
+  sizes = '(min-width: 1024px) 360px, 72vw',
+  clip,
+  ...rest
+} = Astro.props;
+---
+
+<figure class:list={['phone', className]} data-ui {...rest}>
+  {clip ? (
+    <video
+      src={clip.src}
+      poster={clip.poster}
+      aria-label={alt}
+      muted
+      loop
+      playsinline
+      preload="none"
+      class="phone-screen"
+      data-clip
+    />
+  ) : (
+    <Image
+      src={src}
+      alt={alt}
+      widths={[320, 480, 720, 960]}
+      sizes={sizes}
+      loading={eager ? 'eager' : 'lazy'}
+      fetchpriority={eager ? 'high' : 'auto'}
+      class="phone-screen"
+    />
+  )}
+  <span class="phone-island" aria-hidden="true"></span>
+</figure>
+
+<script>
+  const clips = document.querySelectorAll<HTMLVideoElement>('video[data-clip]');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (still) {
+    for (const clip of clips) clip.controls = true;
+  } else {
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        const clip = entry.target as HTMLVideoElement;
+        if (entry.isIntersecting) void clip.play().catch(() => (clip.controls = true));
+        else clip.pause();
+      }
+    });
+    for (const clip of clips) observer.observe(clip);
+  }
+</script>
+
+<style>
+  .phone {
+    position: relative;
+    margin: 0;
+    padding: 2.6%;
+    border-radius: 15% / 7%;
+    border: 1.5px solid #4a4a4e;
+    background: #1b1b1d;
+  }
+
+  .phone-screen {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1206 / 2622;
+    object-fit: cover;
+    border-radius: 12.6% / 5.8%;
+    background: var(--color-ground);
+  }
+
+  .phone-island {
+    position: absolute;
+    top: 2.6%;
+    left: 50%;
+    width: 29%;
+    height: 3.9%;
+    translate: -50% 0;
+    border-radius: 9999px;
+    background: #000;
+  }
+</style>

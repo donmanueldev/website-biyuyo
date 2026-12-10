@@ -1,0 +1,389 @@
+---
+import calendario from '../assets/app/calendario.png';
+import cuentas from '../assets/app/cuentas.png';
+import { OFFICIAL_RATE_LABEL } from '../lib/money';
+import Coin from './Coin.astro';
+import Phone from './Phone.astro';
+
+const banks = [
+  { name: 'Banpro', fill: '#005C34', accent: '#69BE28' },
+  { name: 'Lafise', fill: '#005F4A', accent: '#3FD9B4' },
+  { name: 'BAC', fill: '#A80D24', accent: '#FF8A6B' },
+  { name: 'BDF', fill: '#0A4A85', accent: '#EF7B00' },
+  { name: 'Avanz', fill: '#005290', accent: '#7FCDE6' },
+  { name: 'Ficohsa', fill: '#00429C', accent: '#ADD1FE' },
+  { name: 'Atlántida', fill: '#A0161C', accent: '#FFC2A8' },
+  { name: 'Produzcamos', fill: '#355519', accent: '#E3C75A' },
+];
+
+const statement = [
+  { date: '09/12', text: 'SUPERMERCADO LA COLONIA', amount: '-1,320.00' },
+  { date: '08/12', text: 'GASOLINERA PUMA', amount: '-900.00' },
+  { date: '05/12', text: 'PAGO DE NOMINA', amount: '16,000.00' },
+  { date: '03/12', text: 'CLARO RECARGA', amount: '-200.00' },
+  { date: '02/12', text: 'FARMACIA KIELSA', amount: '-480.00' },
+  { date: '01/12', text: 'TRANSFERENCIA RECIBIDA', amount: '2,500.00' },
+];
+---
+
+<section
+  id="nicaragua"
+  class="frame pt-[clamp(120px,14vw,220px)]"
+  aria-labelledby="nicaragua-title"
+>
+  <div class="page-grid items-end gap-y-6">
+    <h2 id="nicaragua-title" class="headline reveal col-span-12 lg:col-span-7">
+      Hecha para la plata de aquí.
+    </h2>
+    <p
+      class="reveal col-span-12 max-w-[40ch] text-lead leading-snug lg:col-span-5"
+      style="--order: 1"
+    >
+      Córdobas, dólares, los bancos de Nicaragua y la tasa del Banco Central. Sin conversiones a
+      mano.
+    </p>
+  </div>
+
+  <div class="bento mt-[clamp(48px,6vw,96px)]">
+    <article class="tile tile-rate reveal">
+      <div class="max-w-[30ch]">
+        <h3 class="tile-title">Córdobas y dólares, juntos</h3>
+        <p class="mt-3">
+          Biyuyo suma lo que tienes en las dos monedas con la tasa oficial del BCN y te muestra un
+          solo total.
+        </p>
+      </div>
+      <div class="rate">
+        <Coin face="US$" fill="#ffffff" ring="#c4d3f6" class="rate-coin" />
+        <p class="rate-figure tabular">
+          <span class="sr-only">Un dólar equivale a </span>
+          <span aria-hidden="true">=</span>
+          {OFFICIAL_RATE_LABEL}
+        </p>
+        <Coin
+          face="C$"
+          fill="#1d1d1f"
+          ring="#5e5e63"
+          ink="#f8d878"
+          class="rate-coin rate-coin-nio"
+        />
+      </div>
+    </article>
+
+    <article class="tile tile-banks reveal" style="--order: 1">
+      <h3 class="tile-title">Los bancos de aquí</h3>
+      <p class="mt-3">Cada cuenta y tarjeta lleva los colores de su banco.</p>
+      <ul class="banks">
+        {banks.map((bank) => (
+          <li class="bank" style={`background: ${bank.fill}; --bank-accent: ${bank.accent}`}>
+            {bank.name}
+          </li>
+        ))}
+      </ul>
+    </article>
+
+    <article class="tile tile-accounts reveal" style="--order: 2">
+      <div class="tile-shot">
+        <Phone
+          src={cuentas}
+          alt="Cuentas en Biyuyo: Banpro Ahorro, Lafise Nómina y BAC Dólares, cada una con los colores de su banco"
+          class="tile-phone"
+          sizes="(min-width: 1024px) 300px, 70vw"
+        />
+      </div>
+      <h3 class="tile-title">Un total que sí cuadra</h3>
+      <p class="mt-3">
+        Ahorro, nómina, dólares y efectivo, cada uno con su saldo y su equivalente.
+      </p>
+    </article>
+
+    <article class="tile tile-calendar reveal" style="--order: 3">
+      <div class="tile-shot">
+        <Phone
+          src={calendario}
+          alt="Calendario de Biyuyo en diciembre, con el recibo de luz el día 12 y los próximos pagos"
+          class="tile-phone"
+          sizes="(min-width: 1024px) 300px, 70vw"
+        />
+      </div>
+      <h3 class="tile-title">El mes en un calendario</h3>
+      <p class="mt-3">Toca un día y ves qué se paga. Debajo, los próximos pagos en orden.</p>
+    </article>
+
+    <article class="tile tile-import reveal" style="--order: 4">
+      <h3 class="tile-title">Trae tu estado de cuenta</h3>
+      <p class="mt-3 mb-6">
+        ¿Tienes el Excel o el CSV que te da tu banco? Impórtalo y Biyuyo anota los movimientos por
+        ti.
+      </p>
+      <table data-ui class="sheet tabular">
+        <caption class="sr-only">Ejemplo de estado de cuenta</caption>
+        <thead>
+          <tr>
+            <th scope="col">Fecha</th>
+            <th scope="col">Descripción</th>
+            <th scope="col">Monto</th>
+          </tr>
+        </thead>
+        <tbody>
+          {statement.map((row) => (
+            <tr>
+              <td>{row.date}</td>
+              <td>{row.text}</td>
+              <td class:list={{ 'is-in': !row.amount.startsWith('-') }}>{row.amount}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </article>
+
+    <article class="tile tile-private reveal" style="--order: 5">
+      <svg viewBox="0 0 64 64" aria-hidden="true" class="face-id">
+        <path
+          d="M6 20V14a8 8 0 0 1 8-8h6M44 6h6a8 8 0 0 1 8 8v6M58 44v6a8 8 0 0 1-8 8h-6M20 58h-6a8 8 0 0 1-8-8v-6"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="4.5"
+          stroke-linecap="round"
+        ></path>
+        <path
+          d="M22 24v5M42 24v5M33 24v12h-3M24 43c5 4 11 4 16 0"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="4.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        ></path>
+      </svg>
+      <h3 class="tile-title mt-8">Tus números se quedan contigo</h3>
+      <p class="mt-3">
+        En tu iPhone y, si quieres, en tu propio iCloud. Sin crear cuenta, sin pedirte la clave del
+        banco, con Face ID para abrirla.
+      </p>
+    </article>
+  </div>
+</section>
+
+<style>
+  .bento {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(12px, 1.6vw, 20px);
+  }
+
+  .tile {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(24px, 3vw, 40px);
+    border-radius: var(--radius-panel);
+    background: var(--color-surface);
+  }
+
+  .tile-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 1.15rem + 1vw, 2.125rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+  }
+
+  .tile-rate {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 40px;
+    background: var(--color-sun);
+  }
+
+  .rate {
+    display: flex;
+    align-items: center;
+    gap: clamp(10px, 2vw, 24px);
+  }
+
+  .rate-coin {
+    flex: none;
+    width: clamp(64px, 9vw, 120px);
+    rotate: -8deg;
+  }
+
+  .rate-coin-nio {
+    rotate: 8deg;
+  }
+
+  .rate-figure {
+    font-family: var(--font-display);
+    font-size: var(--text-head);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .banks {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 24px;
+  }
+
+  .bank {
+    position: relative;
+    padding: 14px 14px 18px;
+    border-radius: 14px;
+    color: #fff;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .bank::after {
+    content: '';
+    position: absolute;
+    left: 14px;
+    bottom: 10px;
+    width: 22px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--bank-accent);
+  }
+
+  .tile-accounts {
+    background: var(--color-sky);
+  }
+
+  .tile-accounts,
+  .tile-calendar {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .tile-calendar {
+    background: var(--color-lilac);
+  }
+
+  .tile-shot {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    overflow: hidden;
+    min-height: 300px;
+    margin: calc(-1 * clamp(24px, 3vw, 40px)) calc(-1 * clamp(24px, 3vw, 40px)) 24px;
+    padding-top: 32px;
+  }
+
+  .tile-phone {
+    width: min(70vw, 280px);
+    height: fit-content;
+  }
+
+  .tile-import {
+    display: flex;
+    flex-direction: column;
+    background: var(--color-peach);
+  }
+
+  .sheet {
+    width: 100%;
+    margin-top: auto;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #fff;
+    font-size: var(--text-small);
+    letter-spacing: 0;
+    text-align: left;
+  }
+
+  .sheet th {
+    padding: 8px 10px;
+    background: #1e6e43;
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .sheet td {
+    padding: 8px 10px;
+    border-top: 1px solid #e5e5ea;
+    white-space: nowrap;
+  }
+
+  .sheet td:nth-child(2) {
+    overflow: hidden;
+    max-width: 0;
+    width: 100%;
+    text-overflow: ellipsis;
+  }
+
+  .sheet td:last-child,
+  .sheet th:last-child {
+    text-align: right;
+  }
+
+  .sheet .is-in {
+    color: var(--color-positive);
+  }
+
+  .tile-private {
+    background: var(--color-night);
+    color: #fff;
+  }
+
+  .face-id {
+    width: 64px;
+    height: 64px;
+    color: var(--color-sun);
+  }
+
+  @media (min-width: 768px) {
+    .bento {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tile-rate,
+    .tile-banks {
+      grid-column: span 2;
+    }
+
+    .banks {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .bento {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .tile-rate {
+      grid-column: span 7;
+    }
+
+    .tile-banks {
+      grid-column: span 5;
+    }
+
+    .banks {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tile-accounts,
+    .tile-calendar {
+      grid-column: span 4;
+      grid-row: span 2;
+    }
+
+    .tile-import,
+    .tile-private {
+      grid-column: span 4;
+    }
+
+    .tile-shot {
+      min-height: 380px;
+    }
+
+    .tile-phone {
+      width: 90%;
+    }
+  }
+</style>
