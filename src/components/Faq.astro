@@ -1,0 +1,177 @@
+---
+import { OFFICIAL_RATE_LABEL } from '../lib/money';
+
+const questions = [
+  {
+    question: '¿Biyuyo se conecta a mi banco?',
+    answer:
+      'No. Tú anotas tus movimientos o importas el Excel o CSV que te da tu banco. Biyuyo nunca te pide tu usuario ni tu clave.',
+  },
+  {
+    question: '¿Dónde quedan mis datos?',
+    answer:
+      'En tu iPhone. Si activas el respaldo, se copian a tu propio iCloud. Biyuyo no tiene un servidor donde guarde tus cuentas.',
+  },
+  {
+    question: '¿Qué tasa de cambio usa?',
+    answer: `La oficial del Banco Central de Nicaragua: ${OFFICIAL_RATE_LABEL} por dólar. Con ella junta tus córdobas y tus dólares cuando ves el total.`,
+  },
+  {
+    question: '¿Tengo que crear una cuenta?',
+    answer:
+      'No. Abres la app y empiezas con tu primera cuenta. El respaldo usa el iCloud de tu Apple ID.',
+  },
+  {
+    question: '¿Qué pasa si cambio de iPhone?',
+    answer:
+      'Si tenías el respaldo en iCloud, Biyuyo te ofrece restaurarlo al abrirla en el iPhone nuevo.',
+  },
+  {
+    question: '¿Puedo bloquearla con Face ID?',
+    answer:
+      'Sí. Al activarlo, Biyuyo se bloquea cuando sales y te pide Face ID para volver a entrar.',
+  },
+  {
+    question: '¿Hay versión para Android?',
+    answer: 'No. Biyuyo está hecha solo para iPhone, con Siri, widgets y Atajos.',
+  },
+  {
+    question: '¿Cuándo sale?',
+    answer:
+      'Pronto, en el App Store. Toca “Avísame” y te escribimos el día que esté lista para bajar.',
+  },
+];
+---
+
+<section
+  id="preguntas"
+  class="frame pt-[clamp(120px,14vw,220px)]"
+  aria-labelledby="preguntas-title"
+>
+  <div class="page-grid gap-y-10" data-faq>
+    <div class="col-span-12 lg:col-span-5">
+      <h2 id="preguntas-title" class="headline reveal mb-8">
+        Preguntas frecuentes
+      </h2>
+      <ul class="space-y-1">
+        {questions.map((item, index) => (
+          <li class="reveal" style={`--order: ${index}`}>
+            <button
+              type="button"
+              class="faq-question"
+              aria-expanded={index === 0 ? 'true' : 'false'}
+              aria-controls={`respuesta-${index}`}
+              data-faq-question={index}
+            >
+              <span class="faq-dot" aria-hidden="true" />
+              {item.question}
+            </button>
+            <p id={`respuesta-${index}`} class="faq-inline" hidden={index !== 0}>
+              {item.answer}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="faq-pane col-span-12 lg:col-span-6 lg:col-start-7" aria-hidden="true">
+      <p class="faq-pane-text" data-faq-pane>
+        {questions[0]?.answer}
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-question {
+    display: flex;
+    width: 100%;
+    min-height: 44px;
+    align-items: center;
+    gap: 14px;
+    padding-block: 8px;
+    text-align: left;
+    font-size: var(--text-body);
+    font-weight: 600;
+    color: var(--color-muted);
+    cursor: pointer;
+    transition: color 150ms ease;
+  }
+
+  .faq-question:hover,
+  .faq-question[aria-expanded='true'] {
+    color: var(--color-ink);
+  }
+
+  .faq-dot {
+    width: 8px;
+    height: 8px;
+    flex: none;
+    border-radius: 9999px;
+    background: var(--color-muted);
+    transition:
+      background-color 150ms ease,
+      scale 200ms var(--ease-out-strong);
+  }
+
+  .faq-question[aria-expanded='true'] .faq-dot {
+    background: var(--color-accent);
+    scale: 1.4;
+  }
+
+  .faq-inline {
+    padding: 4px 0 16px 22px;
+    font-size: var(--text-body);
+    line-height: 1.45;
+    max-width: 52ch;
+  }
+
+  .faq-pane {
+    display: none;
+  }
+
+  @media (min-width: 1024px) {
+    .faq-inline {
+      display: none;
+    }
+
+    .faq-pane {
+      display: flex;
+      align-items: flex-end;
+      min-height: 100%;
+      padding: clamp(32px, 4vw, 56px);
+      border-radius: var(--radius-panel);
+      background: var(--color-lilac);
+    }
+
+    .faq-pane-text {
+      font-size: var(--text-lead);
+      line-height: 1.35;
+      max-width: 40ch;
+    }
+  }
+</style>
+
+<script>
+  const faq = document.querySelector<HTMLElement>('[data-faq]');
+  const pane = faq?.querySelector<HTMLElement>('[data-faq-pane]');
+  const buttons = [...(faq?.querySelectorAll<HTMLButtonElement>('[data-faq-question]') ?? [])];
+  const wide = matchMedia('(min-width: 1024px)');
+
+  const open = (button: HTMLButtonElement) => {
+    for (const other of buttons) {
+      const isOpen = other === button;
+      other.setAttribute('aria-expanded', String(isOpen));
+      const answer = document.getElementById(other.getAttribute('aria-controls') ?? '');
+      if (answer) answer.hidden = !isOpen;
+      if (isOpen && pane && answer) pane.textContent = answer.textContent;
+    }
+  };
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => open(button));
+    button.addEventListener('focus', () => wide.matches && open(button));
+    button.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'mouse' && wide.matches) open(button);
+    });
+  }
+</script>

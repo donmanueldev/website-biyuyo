@@ -1,0 +1,23 @@
+---
+import Chapters from '../components/Chapters.astro';
+import Faq from '../components/Faq.astro';
+import FinalCall from '../components/FinalCall.astro';
+import Hero from '../components/Hero.astro';
+import Nicaragua from '../components/Nicaragua.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Biyuyo: cuánto tienes de verdad, en córdobas y dólares"
+  description="Biyuyo es una app para iPhone que junta tus cuentas en córdobas y dólares a la tasa del BCN, controla tus tarjetas y te avisa antes de cada pago."
+>
+  <Hero />
+  <main id="contenido">
+    <Chapters />
+    <Nicaragua />
+    <Faq />
+    <FinalCall />
+  </main>
+  <SiteFooter />
+</BaseLayout>

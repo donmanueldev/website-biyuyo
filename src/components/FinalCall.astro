@@ -1,0 +1,107 @@
+---
+import pago from '../assets/app/pago.png';
+import registrar from '../assets/app/registrar-menu.png';
+import { primaryAction } from '../lib/site';
+import Phone from './Phone.astro';
+---
+
+<section
+  id="descargar"
+  class="frame pt-[clamp(120px,14vw,220px)]"
+  aria-labelledby="descargar-title"
+>
+  <div class="call">
+    <div class="call-copy">
+      <h2 id="descargar-title" class="headline reveal">
+        Biyuyo llega pronto a tu iPhone.
+      </h2>
+      <p class="reveal mt-6 max-w-[38ch] text-lead leading-snug" style="--order: 1">
+        Escríbenos y te avisamos el día que esté lista para bajar en el App Store.
+      </p>
+      <a
+        href={primaryAction.href}
+        class="button reveal mt-9 bg-accent px-7 text-white hover:bg-accent-strong"
+        style="--order: 2"
+      >
+        {primaryAction.label}
+      </a>
+      <p class="reveal mt-10 max-w-[40ch]" style="--order: 3">
+        Para empezar abres la app, agregas tu primera cuenta con su saldo y listo. Lo demás lo vas
+        anotando cuando pasa.
+      </p>
+    </div>
+
+    <div class="call-phones">
+      <Phone
+        src={registrar}
+        alt="Menú para registrar en Biyuyo: gasto, ingreso, salario, pago recurrente, cobro o plan"
+        class="call-phone call-phone-back"
+        sizes="(min-width: 1024px) 300px, 46vw"
+      />
+      <Phone
+        src={pago}
+        alt="Detalle del recibo de luz en Biyuyo: C$1,850, pendiente, con el botón Marcar como pagado"
+        class="call-phone call-phone-front"
+        sizes="(min-width: 1024px) 320px, 50vw"
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .call {
+    display: grid;
+    overflow: hidden;
+    border-radius: var(--radius-panel);
+    background: var(--color-sun);
+  }
+
+  .call-copy {
+    padding: clamp(32px, 5vw, 80px) clamp(24px, 5vw, 80px) 0;
+  }
+
+  .call-phones {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    gap: 4%;
+    height: clamp(360px, 92vw, 520px);
+    margin-top: 48px;
+  }
+
+  .call-phone {
+    width: min(44vw, 300px);
+    height: fit-content;
+  }
+
+  .call-phone-back {
+    margin-top: 72px;
+    rotate: -4deg;
+  }
+
+  .call-phone-front {
+    rotate: 3deg;
+  }
+
+  @media (min-width: 1024px) {
+    .call {
+      grid-template-columns: 7fr 5fr;
+      min-height: 640px;
+    }
+
+    .call-copy {
+      align-self: center;
+      padding-bottom: clamp(32px, 5vw, 80px);
+    }
+
+    .call-phones {
+      height: auto;
+      margin-top: 0;
+      padding-top: 64px;
+    }
+
+    .call-phone {
+      width: min(16.5vw, 260px);
+    }
+  }
+</style>

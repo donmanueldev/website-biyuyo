@@ -1,0 +1,55 @@
+---
+interface Props {
+  face: 'B' | 'C$' | 'US$';
+  fill?: string;
+  ring?: string;
+  ink?: string;
+  class?: string;
+  decorative?: boolean;
+}
+
+const {
+  face,
+  fill = '#ffffff',
+  ring = '#c4d3f6',
+  ink = '#0066cc',
+  class: className = '',
+  decorative = false,
+  ...rest
+} = Astro.props;
+const label = { B: 'Biyuyo', C$: 'Córdobas', US$: 'Dólares' }[face];
+---
+
+<svg
+  viewBox="152 152 720 720"
+  class={className}
+  role={decorative ? undefined : 'img'}
+  aria-label={decorative ? undefined : label}
+  aria-hidden={decorative ? 'true' : undefined}
+  {...rest}
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <circle cx="512" cy="512" r="360" fill={fill}></circle>
+  <circle cx="512" cy="512" r="305" fill="none" stroke={ring} stroke-width="22"></circle>
+  {face === 'B' ? (
+    <path
+      fill={ink}
+      fill-rule="evenodd"
+      d="M398 332H524A98 98 0 0 1 606 483A114 114 0 0 1 544 692H398A24 24 0 0 1 374 668V356A24 24 0 0 1 398 332ZM460 396V464H524A34 34 0 0 0 524 396ZM460 528V628H542A50 50 0 0 0 542 528Z"
+    />
+  ) : (
+    <text
+      x="512"
+      y="512"
+      fill={ink}
+      text-anchor="middle"
+      dominant-baseline="central"
+      font-family="var(--font-display)"
+      font-weight="700"
+      font-size={face === 'C$' ? 300 : 236}
+      letter-spacing="-12"
+    >
+      {face}
+    </text>
+  )}
+</svg>

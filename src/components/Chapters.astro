@@ -1,0 +1,288 @@
+---
+import analisis from '../assets/app/analisis.png';
+import gasto from '../assets/app/gasto.png';
+import pagos from '../assets/app/pagos-del-mes.png';
+import plan from '../assets/app/plan.png';
+import tarjetas from '../assets/app/tarjetas.png';
+import Phone from './Phone.astro';
+
+const chapters = [
+  {
+    title: 'Ningún pago se te pasa',
+    body: 'Anota la luz, el internet o el gimnasio una vez. Biyuyo arma los pagos de cada mes, te dice cuáles vencen pronto y cuáles ya se pasaron.',
+    facts: [
+      'Aviso tres días antes y el mismo día, a las 9:00',
+      'Lo marcas como pagado y queda anotado en tu cuenta',
+      'El total del mes, antes de que llegue',
+    ],
+    shot: pagos,
+    alt: 'Inicio de Biyuyo con los pagos de diciembre: gimnasio vencido, recibo de luz en 3 días, internet en 6 días y agua en 11 días',
+    tint: '#f6d5c6',
+  },
+  {
+    title: 'Tus tarjetas, con la cara de tu banco',
+    body: 'Banpro, Lafise, BAC, BDF y los demás: cada cuenta y cada tarjeta se ve como la de tu banco. En las tarjetas ves la deuda, el disponible y el límite.',
+    facts: [
+      'Cuentas en córdobas y en dólares',
+      'Efectivo y ahorro, cada uno en su lugar',
+      'La deuda de tarjetas se resta de tu total',
+    ],
+    shot: tarjetas,
+    alt: 'Tarjeta BAC Visa en Biyuyo: deuda de C$12,500, disponible C$27,500 y el botón Pagar tarjeta',
+    tint: '#c4d3f6',
+  },
+  {
+    title: 'Un gasto se anota en segundos',
+    body: 'Toca + y escoge qué anotar: gasto, ingreso, salario, pago recurrente, cobro o plan. Pones el monto, una descripción, y listo.',
+    facts: [
+      'Categorías listas desde el primer día',
+      'Cuenta y moneda en cada movimiento',
+      'Con Siri: “Registrar gasto en Biyuyo”',
+    ],
+    shot: gasto,
+    clip: { src: '/media/anotar-gasto.mp4', poster: '/media/anotar-gasto.jpg' },
+    alt: 'Video de Biyuyo: se toca +, se elige Gasto, se anotan 200 córdobas de recarga del celular y el saldo de Banpro Ahorro baja de C$17,180 a C$16,980',
+    tint: '#f8d878',
+  },
+  {
+    title: 'Sabes a dónde se va el dinero',
+    body: 'Mira cuánto gastaste en el mes, cómo vas contra el mes anterior y tu promedio de los últimos meses.',
+    facts: [
+      'En córdobas o en dólares',
+      'Comparado con el mes anterior',
+      'Promedio del periodo que escojas',
+    ],
+    shot: analisis,
+    alt: 'Análisis en Biyuyo: C$15,400 gastados en noviembre, 15% menos que octubre, y la evolución de seis meses',
+    tint: '#dcd8f0',
+  },
+  {
+    title: 'Planes para lo que viene',
+    body: 'La Navidad, un viaje o el colegio de los chavalos: ponle presupuesto y fecha, apunta lo que vas a comprar y márcalo cuando lo compres.',
+    facts: [
+      'El presupuesto usado, a la vista',
+      'Lo que falta por gastar',
+      'Cuenta en lo que te queda disponible del mes',
+    ],
+    shot: plan,
+    alt: 'Plan Navidad en Granada en Biyuyo: presupuesto de C$15,000 con cena, regalos y pasaje',
+    tint: '#f6d5c6',
+  },
+];
+---
+
+<section
+  id="funciones"
+  class="frame pt-[clamp(120px,14vw,220px)]"
+  aria-labelledby="funciones-title"
+  data-chapters
+>
+  <div class="page-grid items-end gap-y-6">
+    <h2 id="funciones-title" class="headline reveal col-span-12 lg:col-span-7">
+      Todo tu mes en una sola app.
+    </h2>
+    <p
+      class="reveal col-span-12 max-w-[40ch] text-lead leading-snug lg:col-span-5"
+      style="--order: 1"
+    >
+      Pagos, cuentas, tarjetas, gastos y planes. Lo que antes vivía en una hoja de cálculo, ahora
+      cabe en tu iPhone.
+    </p>
+  </div>
+
+  <div class="page-grid mt-[clamp(48px,6vw,96px)]">
+    <ol class="col-span-12 lg:col-span-5">
+      {chapters.map((chapter, index) => (
+        <li class="chapter" data-chapter={index} aria-current={index === 0 ? 'step' : undefined}>
+          <div class="chapter-text">
+            <h3 class="chapter-title">{chapter.title}</h3>
+            <p class="mt-4 max-w-[38ch]">{chapter.body}</p>
+            <ul class="mt-6 space-y-2.5">
+              {chapter.facts.map((fact) => (
+                <li class="fact">
+                  <svg viewBox="0 0 18 18" aria-hidden="true" class="fact-icon">
+                    <circle cx="9" cy="9" r="9" fill="currentColor" />
+                    <path
+                      d="M5 9.2l2.6 2.6L13 6.4"
+                      fill="none"
+                      stroke="#fff"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  {fact}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class="chapter-panel" style={`background: ${chapter.tint}`}>
+            <Phone
+              src={chapter.shot}
+              clip={chapter.clip}
+              alt={chapter.alt}
+              class="chapter-phone"
+              sizes="64vw"
+            />
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <div class="col-span-7 hidden lg:block">
+      <div class="stage" data-stage style={`background: ${chapters[0]?.tint}`}>
+        {chapters.map((chapter, index) => (
+          <div
+            class:list={['stage-shot', { 'is-active': index === 0 }]}
+            data-shot={index}
+            data-tint={chapter.tint}
+          >
+            <Phone
+              src={chapter.shot}
+              clip={chapter.clip}
+              alt={chapter.alt}
+              class="stage-phone"
+              sizes="360px"
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .chapter {
+    padding-bottom: 72px;
+  }
+
+  .chapter-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.75rem);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+  }
+
+  .fact {
+    position: relative;
+    padding-left: 30px;
+  }
+
+  .fact-icon {
+    position: absolute;
+    top: 0.2em;
+    left: 0;
+    width: 20px;
+    height: 20px;
+    color: var(--color-accent);
+  }
+
+  .chapter-panel {
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+    height: clamp(380px, 110vw, 560px);
+    margin-top: 32px;
+    padding-top: 40px;
+    border-radius: var(--radius-panel);
+  }
+
+  .chapter-phone {
+    width: min(64vw, 300px);
+    height: fit-content;
+  }
+
+  .stage {
+    position: sticky;
+    top: max(24px, calc(50svh - min(41svh, 400px)));
+    overflow: hidden;
+    height: min(82svh, 800px);
+    border-radius: var(--radius-panel);
+    transition: background-color 600ms ease;
+  }
+
+  .stage-shot {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    padding-top: clamp(40px, 6svh, 72px);
+    opacity: 0;
+    transform: translateY(32px);
+    transition:
+      opacity 500ms ease,
+      transform 700ms var(--ease-out-strong);
+  }
+
+  .stage-shot.is-active {
+    opacity: 1;
+    transform: none;
+  }
+
+  .stage-phone {
+    width: min(23vw, 360px);
+    height: fit-content;
+  }
+
+  @media (min-width: 1024px) {
+    .chapter {
+      display: flex;
+      align-items: center;
+      min-height: 82svh;
+      padding-bottom: 0;
+    }
+
+    .chapter-panel {
+      display: none;
+    }
+
+    .chapter-text {
+      opacity: 0.35;
+      transition: opacity 400ms ease;
+    }
+
+    .chapter[aria-current] .chapter-text {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stage,
+    .stage-shot,
+    .chapter-text {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const section = document.querySelector<HTMLElement>('[data-chapters]');
+  const stage = section?.querySelector<HTMLElement>('[data-stage]');
+  const desktop = matchMedia('(min-width: 1024px)');
+
+  if (section && stage && desktop.matches) {
+    const chapters = [...section.querySelectorAll<HTMLElement>('[data-chapter]')];
+    const shots = [...stage.querySelectorAll<HTMLElement>('[data-shot]')];
+
+    const show = (index: number) => {
+      chapters.forEach((chapter, i) => {
+        if (i === index) chapter.setAttribute('aria-current', 'step');
+        else chapter.removeAttribute('aria-current');
+      });
+      shots.forEach((shot, i) => shot.classList.toggle('is-active', i === index));
+      const tint = shots[index]?.dataset['tint'];
+      if (tint) stage.style.backgroundColor = tint;
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) show(Number((entry.target as HTMLElement).dataset['chapter']));
+        }
+      },
+      { rootMargin: '-45% 0px -45% 0px' },
+    );
+    for (const chapter of chapters) observer.observe(chapter);
+  }
+</script>
