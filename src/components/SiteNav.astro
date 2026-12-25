@@ -1,0 +1,48 @@
+---
+import { Image } from 'astro:assets';
+
+import icon from '../assets/brand/biyuyo-icon.png';
+import { primaryAction } from '../lib/site';
+
+const links = [
+  { href: '/#funciones', label: 'Funciones' },
+  { href: '/#nicaragua', label: 'Bancos' },
+  { href: '/#preguntas', label: 'Preguntas' },
+];
+---
+
+<nav class="nav" aria-label="Principal">
+  <a href="/" class="flex items-center gap-2.5 font-display text-lead font-semibold">
+    <Image src={icon} width={36} height={36} alt="" class="rounded-[10px]" loading="eager" />
+    Biyuyo
+  </a>
+  <ul class="hidden items-center gap-8 text-small font-semibold md:flex">
+    {links.map((link) => (
+      <li>
+        <a class="text-ink/70 transition-colors hover:text-ink" href={link.href}>
+          {link.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+  <a
+    href={primaryAction.href}
+    class="button min-h-11 bg-accent px-5 text-small text-white hover:bg-accent-strong"
+  >
+    {primaryAction.shortLabel}
+  </a>
+</nav>
+
+<style>
+  .nav {
+    display: flex;
+    margin: clamp(12px, 2vw, 24px) calc(clamp(20px, 4vw, 64px) - 10px) 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 7px 7px 7px 10px;
+    border-radius: 9999px;
+    background: var(--color-surface);
+    color: var(--color-ink);
+  }
+</style>

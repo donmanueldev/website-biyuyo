@@ -83,6 +83,8 @@ Two families, loaded by the Astro fonts API (`astro.config.mjs`):
 | `Faq.astro`        | `#preguntas` | Questions; on desktop the answer shows in a lilac panel beside them                                                                 |
 | `FinalCall.astro`  | `#descargar` | Sun field, "Biyuyo llega pronto a tu iPhone.", the mailto action, two phones rising from the bottom                                 |
 | `SiteFooter.astro` | footer       | Finnit layout: full-width wordmark and coin, © and links, "Hecho por" Momotombo Devs                                                |
+| `SiteNav.astro`    | shared       | White nav pill, used by the hero and by the text pages                                                                              |
+| `TextPage.astro`   | layout       | `/privacidad` and `/soporte`: headline, lead and titled paragraphs on `ground`, no fields of colour                                 |
 | `Phone.astro`      | shared       | Device frame for a screenshot or a clip                                                                                             |
 | `Coin.astro`       | shared       | Drawn coin with face B, C$ or US$                                                                                                   |
 
@@ -92,6 +94,6 @@ Kept because the client's references ask for them.
 
 | Exception                                                  | Where                                                      |
 | ---------------------------------------------------------- | ---------------------------------------------------------- |
-| Floating pill navigation                                   | `Hero.astro`                                               |
+| Floating pill navigation                                   | `SiteNav.astro`                                            |
 | Uppercase tracked "Hecho por" and its rule                 | `SiteFooter.astro` (`.maker`), marked `taste-skill-ignore` |
 | Fredoka and Figtree instead of the dealt Schibsted Grotesk | `astro.config.mjs`                                         |
