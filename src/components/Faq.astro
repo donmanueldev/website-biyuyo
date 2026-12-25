@@ -66,7 +66,7 @@ const questions = [
               <span class="faq-dot" aria-hidden="true" />
               {item.question}
             </button>
-            <p id={`respuesta-${index}`} class="faq-inline" hidden={index !== 0}>
+            <p id={`respuesta-${index}`} class="faq-inline">
               {item.answer}
             </p>
           </li>
@@ -129,12 +129,24 @@ const questions = [
     display: none;
   }
 
+  /* Without JavaScript nothing can open an answer, so all of them show. */
+  :global(.js) .faq-question[aria-expanded='false'] + .faq-inline {
+    display: none;
+  }
+
   @media (min-width: 1024px) {
-    .faq-inline {
-      display: none;
+    /* The pane shows the open answer; this copy stays for screen readers. */
+    :global(.js) .faq-inline {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      padding: 0;
+      clip-path: inset(50%);
+      white-space: nowrap;
     }
 
-    .faq-pane {
+    :global(.js) .faq-pane {
       display: flex;
       align-items: flex-end;
       min-height: 100%;
@@ -162,7 +174,6 @@ const questions = [
       const isOpen = other === button;
       other.setAttribute('aria-expanded', String(isOpen));
       const answer = document.getElementById(other.getAttribute('aria-controls') ?? '');
-      if (answer) answer.hidden = !isOpen;
       if (isOpen && pane && answer) pane.textContent = answer.textContent;
     }
   };

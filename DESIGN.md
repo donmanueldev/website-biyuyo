@@ -23,6 +23,8 @@ Working notes and the original direction sheet live in `.taste-skill/`.
 - **One clip**, `public/media/anotar-gasto.mp4` (17 s, 720 px wide, H.264, no audio): a gasto entered
   from + to the updated balance. It plays only while visible and shows controls instead under reduced
   motion; the poster is its first frame.
+- **Share image**, `public/compartir.jpg` (1200×630): the hero field and landscape, the icon and the
+  Inicio screenshot. Redo it when the hero or that screenshot changes.
 - **Drawn art** in SVG: the coins (`Coin.astro`, faces B, C$ and US$), the volcano and lake landscape
   in the hero, the Face ID mark. Flat, in the palette's colours.
 
