@@ -43,6 +43,7 @@ export default defineConfig({
         "default-src 'none'",
         "img-src 'self' data:",
         "media-src 'self'",
+        "connect-src 'self'",
         "font-src 'self'",
         "base-uri 'none'",
         "form-action 'none'",
