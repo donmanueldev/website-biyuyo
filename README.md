@@ -56,6 +56,18 @@ simulator loaded with sample Nicaraguan data (accounts, cards, December payments
 landscape behind the hero and the Face ID mark are drawn in SVG. Retake the screenshots at 1206×2622
 when the app's screens change.
 
+## Deploy
+
+Any static host works: build with `pnpm build`, serve `dist/`.
+
+- Set `SITE_URL` in the host's build settings, such as `https://example.com`. Without it the pages have
+  no canonical URL, share image or sitemap.
+- `public/_headers` holds the security headers in the format Cloudflare and Netlify read. Another host
+  needs them in its own configuration.
+- The Content-Security-Policy is a `<meta>` tag Astro writes with a hash per script. A script or style
+  from another origin needs a change in `astro.config.mjs`. It is off in `pnpm dev`: check it with
+  `pnpm build && pnpm preview`.
+
 ## Privacy policy
 
 `/privacidad` mirrors the policy inside the app (`src/app/settings/privacy.tsx` in the app repository).
@@ -64,4 +76,4 @@ Change both together, and the date at the bottom of the page.
 ## Before launch
 
 - Point `primaryAction` in `src/lib/site.ts` at the App Store page.
-- Set `site` in `astro.config.mjs` and add an Open Graph image.
+- Set `SITE_URL` (see Deploy).
