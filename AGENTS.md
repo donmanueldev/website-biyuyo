@@ -1,7 +1,7 @@
 # AGENTS.md
 
-Landing page for the Biyuyo iPhone app. Astro 7, Tailwind CSS 4, TypeScript (strictest), pnpm. One
-static page, no backend.
+Landing page for the Biyuyo iPhone app. Astro 7, Tailwind CSS 4, TypeScript (strictest), pnpm. Three
+static pages, no backend.
 
 ## Commands
 

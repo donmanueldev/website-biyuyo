@@ -1,0 +1,42 @@
+---
+import TextPage from '../layouts/TextPage.astro';
+import { contactEmail } from '../lib/site';
+
+const sections = [
+  {
+    title: 'Cambié de iPhone',
+    body: 'Abre Biyuyo en el iPhone nuevo con el mismo Apple ID y toca Restaurar desde iCloud. Funciona si en el anterior tenías activo Respaldar en iCloud, en Configuración.',
+  },
+  {
+    title: 'Face ID no me reconoce',
+    body: 'Toca Usar código y escribe el código de tu iPhone.',
+  },
+  {
+    title: 'El widget no muestra mi saldo',
+    body: 'Con el bloqueo activo, el widget no muestra cifras, para que nadie las vea sin desbloquear la app. Si prefieres verlas, apaga el bloqueo en Configuración › Seguridad.',
+  },
+  {
+    title: 'No puedo importar mi estado de cuenta',
+    body: 'En Configuración › Sincronizar desde Excel puedes usar archivos de Excel o CSV de hasta 10 MB y 10,000 filas. Si el tuyo es más grande, baja un período más corto desde tu banco.',
+  },
+  {
+    title: 'Quiero borrar todo',
+    body: 'Entra a Configuración › Datos y toca Eliminar todos mis datos. Si el respaldo está activo, también se borra de iCloud y necesitas conexión.',
+  },
+];
+---
+
+<TextPage
+  title="Soporte de Biyuyo"
+  description="Ayuda con el respaldo, el bloqueo, el widget y la importación de Biyuyo, y cómo escribirnos."
+  heading="¿En qué te ayudamos?"
+  lead="Escríbenos y cuéntanos qué pasó. No hace falta que mandes capturas con tus saldos."
+  sections={sections}
+>
+  <a
+    href={`mailto:${contactEmail}?subject=${encodeURIComponent('Ayuda con Biyuyo')}`}
+    class="button mt-10 bg-accent px-7 text-white hover:bg-accent-strong"
+  >
+    Escribir a soporte
+  </a>
+</TextPage>

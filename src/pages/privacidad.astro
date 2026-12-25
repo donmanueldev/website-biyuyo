@@ -1,0 +1,47 @@
+---
+import TextPage from '../layouts/TextPage.astro';
+import { contactEmail } from '../lib/site';
+
+// Mirrors the policy in the app (src/app/settings/privacy.tsx); change both together.
+const sections = [
+  {
+    title: 'Tus finanzas',
+    body: 'Tus cuentas, movimientos, pagos y planes se guardan en tu iPhone. Biyuyo no tiene un servidor donde los guarde, no te pide crear una cuenta y nunca te pide el usuario ni la clave de tu banco.',
+  },
+  {
+    title: 'Respaldo en iCloud',
+    body: 'Si lo activas, una copia va a la base de datos privada de tu propio iCloud. Solo tu Apple ID puede leerla; nosotros no tenemos acceso.',
+  },
+  {
+    title: 'Archivos y avisos de tu banco',
+    body: 'Los estados de cuenta que importas y los avisos que pasas desde Atajos se leen en tu iPhone y no se envían a nadie.',
+  },
+  {
+    title: 'Datos técnicos',
+    body: 'Para corregir fallas, Biyuyo envía a Expo, el servicio con el que se publica la app, los errores, los tiempos de carga, el modelo de iPhone, las versiones de iOS y de la app y un número al azar que identifica la instalación. No incluye tus montos, cuentas ni movimientos, y no se usa para publicidad ni para seguirte en otras apps.',
+  },
+  {
+    title: 'Borrar tus datos',
+    body: 'En la app, en Configuración › Datos, puedes eliminar todo. Si el respaldo está activo, también se borra de iCloud.',
+  },
+  {
+    title: 'Este sitio',
+    body: 'No usa cookies ni herramientas de analítica. Si nos escribes, usamos tu correo solo para responderte o para avisarte cuando salga la app, si nos lo pides.',
+  },
+  {
+    title: 'Preguntas',
+    body: 'Escríbenos a',
+    link: { href: `mailto:${contactEmail}`, label: contactEmail },
+  },
+];
+---
+
+<TextPage
+  title="Privacidad de Biyuyo"
+  description="Qué guarda Biyuyo en tu iPhone, qué va a tu iCloud y qué datos técnicos se envían."
+  heading="Tus cuentas son tuyas."
+  lead="Biyuyo guarda tus finanzas en tu iPhone. Aquí está lo que se queda contigo y lo poco que sale."
+  sections={sections}
+>
+  <p class="mt-8 text-small text-muted">Última actualización: 25 de diciembre de 2026.</p>
+</TextPage>

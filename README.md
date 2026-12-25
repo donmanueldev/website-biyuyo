@@ -4,7 +4,7 @@ The landing page for Biyuyo, the iPhone app by Momotombo Devs that tells you
 how much money you really have: córdobas plus dollars at the official BCN rate, minus what you owe on
 cards.
 
-One static page built with Astro 7 and Tailwind CSS 4. No backend: the primary action is a `mailto:`
+Three static pages (landing, `/privacidad`, `/soporte`) built with Astro 7 and Tailwind CSS 4. No backend: the primary action is a `mailto:`
 until the app is on the App Store.
 
 ## Run it
@@ -37,16 +37,17 @@ node ~/.claude/skills/design-taste-frontend/scripts/inspect.mjs http://localhost
 
 ## Where things are
 
-| Path                    | What                                                               |
-| ----------------------- | ------------------------------------------------------------------ |
-| `src/pages/index.astro` | The page: section order                                            |
-| `src/components/`       | One component per section                                          |
-| `src/lib/money.ts`      | Balance math used by the hero sliders                              |
-| `src/lib/site.ts`       | Contact email and the primary action (swap for the App Store link) |
-| `src/styles/global.css` | Design tokens (`@theme`) and utilities                             |
-| `src/assets/app/`       | Real app screenshots (simulator, sample data)                      |
-| `public/media/`         | Screen recording of the app and its poster                         |
-| `DESIGN.md`             | Design system: tokens, components, deliberate exceptions, audit    |
+| Path                                          | What                                                               |
+| --------------------------------------------- | ------------------------------------------------------------------ |
+| `src/pages/index.astro`                       | The landing: section order                                         |
+| `src/pages/privacidad.astro`, `soporte.astro` | Privacy policy and support, the URLs App Store Connect asks for    |
+| `src/components/`                             | One component per section                                          |
+| `src/lib/money.ts`                            | Balance math used by the hero sliders                              |
+| `src/lib/site.ts`                             | Contact email and the primary action (swap for the App Store link) |
+| `src/styles/global.css`                       | Design tokens (`@theme`) and utilities                             |
+| `src/assets/app/`                             | Real app screenshots (simulator, sample data)                      |
+| `public/media/`                               | Screen recording of the app and its poster                         |
+| `DESIGN.md`                                   | Design system: tokens, components, deliberate exceptions, audit    |
 
 ## Pictures
 
@@ -55,8 +56,12 @@ simulator loaded with sample Nicaraguan data (accounts, cards, December payments
 landscape behind the hero and the Face ID mark are drawn in SVG. Retake the screenshots at 1206×2622
 when the app's screens change.
 
+## Privacy policy
+
+`/privacidad` mirrors the policy inside the app (`src/app/settings/privacy.tsx` in the app repository).
+Change both together, and the date at the bottom of the page.
+
 ## Before launch
 
 - Point `primaryAction` in `src/lib/site.ts` at the App Store page.
 - Set `site` in `astro.config.mjs` and add an Open Graph image.
-- Add a privacy policy page.

@@ -1,12 +1,9 @@
 ---
-import { Image } from 'astro:assets';
-
 import inicio from '../assets/app/inicio.png';
-import icon from '../assets/brand/biyuyo-icon.png';
 import { balanceSentence, formatMoney, OFFICIAL_RATE_LABEL } from '../lib/money';
-import { primaryAction } from '../lib/site';
 import Coin from './Coin.astro';
 import Phone from './Phone.astro';
+import SiteNav from './SiteNav.astro';
 
 const start = { cordobas: 30_000, dollars: 800, cardDebt: 12_500 };
 const sentence = balanceSentence(start, 'NIO');
@@ -15,11 +12,6 @@ const sliders = [
   { id: 'dollars', label: 'En dólares', max: 5_000, step: 50, currency: 'USD' },
   { id: 'cardDebt', label: 'Deuda de tarjetas', max: 80_000, step: 500, currency: 'NIO' },
 ] as const;
-const links = [
-  { href: '#funciones', label: 'Funciones' },
-  { href: '#nicaragua', label: 'Bancos' },
-  { href: '#preguntas', label: 'Preguntas' },
-];
 ---
 
 <header id="top" class="hero" data-balance>
@@ -48,27 +40,7 @@ const links = [
       <rect x="1040" y="362" width="180" height="6" rx="3" fill="#2a82dc"></rect>
     </svg>
 
-    <nav class="nav" aria-label="Principal">
-      <a href="/" class="flex items-center gap-2.5 font-display text-lead font-semibold">
-        <Image src={icon} width={36} height={36} alt="" class="rounded-[10px]" loading="eager" />
-        Biyuyo
-      </a>
-      <ul class="hidden items-center gap-8 text-small font-semibold md:flex">
-        {links.map((link) => (
-          <li>
-            <a class="text-ink/70 transition-colors hover:text-ink" href={link.href}>
-              {link.label}
-            </a>
-          </li>
-        ))}
-      </ul>
-      <a
-        href={primaryAction.href}
-        class="button min-h-11 bg-accent px-5 text-small text-white hover:bg-accent-strong"
-      >
-        {primaryAction.shortLabel}
-      </a>
-    </nav>
+    <SiteNav />
 
     <div class="hero-grid">
       <div class="hero-copy">
@@ -169,18 +141,6 @@ const links = [
     z-index: -1;
     width: 100%;
     height: 46%;
-  }
-
-  .nav {
-    display: flex;
-    margin: clamp(12px, 2vw, 24px) calc(clamp(20px, 4vw, 64px) - 10px) 0;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 7px 7px 7px 10px;
-    border-radius: 9999px;
-    background: var(--color-surface);
-    color: var(--color-ink);
   }
 
   .hero-grid {

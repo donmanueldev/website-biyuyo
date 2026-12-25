@@ -5,10 +5,12 @@ import Coin from './Coin.astro';
 
 const links = [
   { href: `mailto:${contactEmail}`, label: 'Correo' },
-  { href: '#funciones', label: 'Funciones' },
-  { href: '#nicaragua', label: 'Bancos' },
-  { href: '#preguntas', label: 'Preguntas' },
-  { href: '#descargar', label: 'Avísame' },
+  { href: '/#funciones', label: 'Funciones' },
+  { href: '/#nicaragua', label: 'Bancos' },
+  { href: '/#preguntas', label: 'Preguntas' },
+  { href: '/#descargar', label: 'Avísame' },
+  { href: '/soporte', label: 'Soporte' },
+  { href: '/privacidad', label: 'Privacidad' },
 ];
 ---
 
@@ -18,7 +20,7 @@ const links = [
       Biyuyo
     </h2>
 
-    <a href="#top" class="wordmark reveal" aria-label="Biyuyo, volver arriba">
+    <a href="/#top" class="wordmark reveal" aria-label="Biyuyo, volver al inicio">
       <span aria-hidden="true">biyuyo</span>
       <Coin face="B" fill="#f8d878" ring="#06182f" ink="#06182f" class="wordmark-mark" decorative />
     </a>
